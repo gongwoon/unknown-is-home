@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>링크 주소 관리</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#121b25;color:#fdf1da;font:16px/1.6 'Gowun Batang','Malgun Gothic',serif;word-break:keep-all}main{max-width:720px;margin:0 auto;padding:36px 18px 80px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:18px;color:#efba62;margin:28px 0 6px}label{display:grid;grid-template-columns:180px 1fr;gap:12px;align-items:center;margin:8px 0}input{width:100%;min-height:44px;padding:8px 12px;font:16px sans-serif;background:#0b121a;color:#fff;border:1px solid #6b5f4a;min-width:0}
+button{font:inherit;min-height:46px;padding:0 20px;border:0;background:#efba62;color:#1c140a;cursor:pointer}button.g{background:none;color:#fdf1da;border:1px solid #8d7b58}:focus-visible{outline:2px solid #efba62;outline-offset:2px}a{color:#efba62}
+#bar{position:sticky;bottom:0;background:#121b25;padding:14px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid #3b4450;margin-top:24px}#msg{position:sticky;top:0;z-index:2;background:#121b25;margin:12px 0;padding:8px 0;min-height:2.6em;color:#ffd9a0}
+@media(max-width:560px){label{grid-template-columns:1fr;gap:3px}}
+</style></head><body><main><h1>링크 주소 관리</h1><p>여기서 저장한 주소는 허용된 계정으로 로그인한 사람에게만 전달됩니다. <a href="index.html">메인으로</a></p>
+<button id="in" hidden>구글로 로그인</button><p id="msg" role="status">확인하는 중입니다.</p>
+<form id="f" hidden><div id="list"></div><div id="bar"><button>저장</button><button type="button" class="g" id="out">로그아웃</button><span id="who"></span></div></form></main>
+<script src="sites.js"></script><script src="lock-config.js"></script><script src="lock.js"></script>
+<script>{
+const $=i=>document.getElementById(i),el=(t,p,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p?.append(e);return e},say=t=>$('msg').textContent=t;
+let dirty=false;
+const row=(p,n,v)=>{const l=el('label',p);el('span',l,n);const i=el('input',l);i.dataset.n=n;i.value=v||'';i.inputMode='url';i.autocomplete='off';i.placeholder='https://';i.oninput=()=>dirty=true};
+const draw=u=>{const L=$('list'),used=new Set();L.replaceChildren();const g=typeof 목록==='undefined'?[]:[...목록];if(typeof 따로!=='undefined'&&따로)g.push({분류:'따로 놓인 아이콘',사이트:[따로]});
+ let dup=[];g.forEach(c=>{el('h2',L,c.분류);c.사이트.forEach(x=>{if(used.has(x.이름)){dup.push(x.이름);return}used.add(x.이름);row(L,x.이름,u[x.이름])})});
+ const old=Object.keys(u).filter(k=>!used.has(k));if(old.length){el('h2',L,'이름이 바뀌었거나 지워진 사이트');el('p',L,'새 이름 칸에 주소를 옮긴 뒤 여기를 비우고 저장하세요.');old.forEach(k=>row(L,k,u[k]))}
+ if(dup.length)say('이름이 같은 사이트가 있습니다: '+dup.join(', ')+'. sites.js에서 이름을 서로 다르게 적어 주세요.')};
+$('in').onclick=()=>잠금.로그인().catch(e=>say(잠금.설명(e)));$('out').onclick=()=>잠금.로그아웃();
+$('f').onsubmit=async e=>{e.preventDefault();const u={},bad=[];document.querySelectorAll('#list input').forEach(i=>{const v=i.value.trim();if(!v)return;if(!/^https?:\/\/[^\s/]+\.[^\s]+$/.test(v))bad.push(i.dataset.n);u[i.dataset.n]=v});if(bad.length)return say('https:// 로 시작하는 주소인지 확인해 주세요: '+bad.join(', '));
+ say('저장하는 중입니다.');try{await 잠금.저장(u);dirty=false;draw(u);say('저장했습니다.')}catch(x){say(잠금.설명(x))}};
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+잠금.시작(s=>{const ok=s.user&&!s.error;$('f').hidden=!ok;$('in').hidden=!!ok||s.error==='config'||s.error==='load';if(ok){$('who').textContent=s.user.email||'';say('');draw(s.urls)}else say(s.error?잠금.설명(s.error):'로그인하면 주소를 고칠 수 있습니다.')});
+}</script></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>UNKNOWN</title>
+<link rel="icon" type="image/png" href="icons/파비콘.png">
+<link rel="apple-touch-icon" href="icons/파비콘.png">
+<meta name="claude:search" content="여러 사이트로 들어가는 한 페이지 메인 홈. 위에 메뉴가 있고, 금색 액자 틀을 두른 석양이 지는 호수와 성 그림 아래에 사이트 아이콘이 놓인다. 메뉴를 누르면 페이지 이동 없이 아래 아이콘이 그 분류로 바뀐다. 개인 홈 메인, 링크 허브, 포털.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#3f2740;--bg:#121b25;--ink:#fdf1da;--dim:#b9c4c6;--gold:#efba62}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 'Gowun Batang','Noto Serif CJK KR',serif;word-break:keep-all}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* 위쪽 메뉴 */
+header{background:var(--sky);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 40px;padding:14px 48px}
+#lg,h1{font-family:'Diphylleia','Gowun Batang','Noto Serif CJK KR',serif;font-weight:400}#lg{font-size:26px}
+nav{display:flex;flex-wrap:wrap;gap:0 32px;margin-left:auto}
+#ho{position:relative;flex:none}#ho a,#ho button{display:block;padding:6px;background:none;border:0;color:inherit;cursor:pointer}#lo{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid #efba6280;min-height:38px;padding:0 14px;cursor:pointer;margin-left:-20px;white-space:nowrap}#lo:hover{border-color:var(--gold);color:var(--gold)}#ts{position:fixed!important;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:#fdf1da;color:#1c1410;padding:12px 22px;width:max-content;max-width:calc(100vw - 28px);text-align:center;text-shadow:none}[hidden]{display:none!important}#ho img{display:block;width:48px;height:48px;object-fit:contain;transition:transform .2s}#ho:hover img{transform:translateY(-2px)}
+#ho span{position:absolute;z-index:3;right:0;top:100%;white-space:nowrap;background:#2a1a2b;color:var(--ink);border:1px solid #efba6280;padding:5px 12px;font-size:15px;opacity:0;visibility:hidden;transition:opacity .15s}#ho:hover span,#ho :focus-visible span{opacity:1;visibility:visible}
+nav a{display:flex;align-items:center;min-height:46px;color:inherit;text-decoration:none}nav a:hover{color:var(--gold)}nav button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:46px;cursor:pointer;box-shadow:none}
+nav button:hover{color:var(--gold)}nav [aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:9px;text-decoration-thickness:2px}
+/* 대표 그림과 액자. 위는 메뉴 색, 아래는 바탕색으로 자연스럽게 이어진다 */
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--sky),#3f274000 16%,#121b2500 84%,var(--bg))}#fr,h1{z-index:1}
+#hero{position:relative;height:clamp(230px,33vw,max(440px,min(540px,56vh)));overflow:hidden}
+#hero>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+@media(min-width:1500px){#hero>img{object-position:50% 60%}}
+#fr{position:absolute;inset:14px;border:1px solid #efba628c}
+#fr i{position:absolute;width:50px;height:50px;background:url('icons/corner.svg') center/contain no-repeat}
+#fr i:nth-child(1){left:-1px;top:-1px}#fr i:nth-child(2){right:-1px;top:-1px;transform:scaleX(-1)}#fr i:nth-child(3){left:-1px;bottom:-1px;transform:scaleY(-1)}#fr i:nth-child(4){right:-1px;bottom:-1px;transform:scale(-1)}
+h1{position:absolute;left:0;right:0;top:clamp(34px,3.600vw,46px);margin:0;text-align:center;font-size:clamp(32px,4.600vw,58px);line-height:1.2;letter-spacing:.06em;text-shadow:0 1px 14px #4a2a3c99}
+/* 그림 아래 바탕: 물에 번지는 노을빛 */
+#hero~*{position:relative}#hero+#ph::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:420px;background:radial-gradient(ellipse 48% 46% at 50% 46%,#8a4d3452,#4a2d2f3d 45%,#121b2500 100%)}body{isolation:isolate}
+/* 메뉴에 따라 바뀌는 곳 */
+#ph{margin:0;padding:24px 12px 0;text-align:center;white-space:nowrap;font-family:'Diphylleia','Gowun Batang','Noto Serif CJK KR',serif;font-size:clamp(16px,2.500vw,28px);line-height:1.4}
+main{max-width:1200px;margin:0 auto;padding:26px 24px 48px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 0}
+li{width:190px}.many li{width:124px}
+button.b{font:inherit;background:none;border:0;width:100%;cursor:pointer}.b{display:block;padding:4px 6px;text-align:center;color:inherit;text-decoration:none}
+.b img{display:block;width:104px;height:104px;object-fit:contain;margin:0 auto 10px;transition:transform .2s}.many .b img{width:68px;height:68px}
+.b:hover{color:var(--gold)}.b:hover img{transform:translateY(-4px)}
+/* 좁은 화면: 배치는 그대로 두고 크기만 줄인다 */
+@media(max-width:900px){header{padding:8px 24px;gap:0 16px}#lg{font-size:22px}nav{gap:0 18px}nav button,nav a{font-size:16px}#ph{padding-top:18px}main{padding:20px 16px 44px}li{width:25%;max-width:170px}.b{font-size:16px}.b img{width:84px;height:84px}.many li{width:20%;max-width:none}.many .b img{width:58px;height:58px}}
+@media(max-width:520px){header{padding:6px 14px;gap:0 10px}#lg{font-size:19px}#ho{padding:4px 0}#ho img{width:28px;height:28px}nav{gap:0 12px}nav button,nav a{font-size:15px;min-height:42px}#fr{inset:9px}#fr i{width:34px;height:34px}li{width:50%}.many li{width:33.300%}}
+@media(max-width:520px){#ho{order:2;margin-left:auto}#lo{order:2;margin-left:0;font-size:14px;min-height:34px;padding:0 10px}nav{order:3;flex:1 0 100%;margin-left:0;gap:0 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div id="lg">페어의 문</div><nav id="n" aria-label="메뉴"></nav><div id="ho"></div><button id="lo" type="button">로그인</button></header>
+<div id="hero"><img id="im" alt=""><div id="fr" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h1 id="t"></h1></div>
+<p id="ph" hidden></p>
+<main aria-live="polite"><p id="h" hidden></p><ul id="u"></ul></main>
+<div id="ts" role="status" hidden></div>
+<script src="sites.js"></script><script src="lock-config.js"></script><script src="lock.js"></script>
+<script>{
+const $=i=>document.getElementById(i),el=(t,p,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;p?.append(e);return e};
+if(typeof 목록==='undefined'){$('h').hidden=false;$('h').textContent='sites.js를 읽지 못했습니다. 따옴표, 쉼표, 괄호가 빠지지 않았는지 확인해 주세요.'}
+else{
+ let st={user:null,urls:{}},cur=목록[0],tt;
+ $('lg').textContent=제목;if(그림)$('im').src=그림;else $('im').remove();
+ if(문구){$('ph').textContent=문구;$('ph').hidden=false}
+ const say=t=>{if(!t)return;clearTimeout(tt);$('ts').textContent=t;$('ts').hidden=false;tt=setTimeout(()=>$('ts').hidden=true,3500)};
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:'',url=x=>{const u=own(st.urls,x.이름);return/^https?:\/\//.test(u)?u:''};
+ const inn=()=>st.user&&!st.error,no=()=>say(inn()?'아직 주소가 없습니다.':'로그인하면 열 수 있습니다.');
+ const link=(p,w)=>{const a=el(w?'a':'button',p);if(w){a.href=w;a.target='_blank';a.rel='noopener noreferrer'}else{a.type='button';a.onclick=no}return a};
+ const draw=()=>{
+  $('n').replaceChildren();목록.forEach(g=>{const w=g.사이트.length===1&&url(g.사이트[0]);if(w){const a=link($('n'),w);a.textContent=g.분류;return}const b=el('button',$('n'),g.분류);b.type='button';b.setAttribute('aria-pressed',g===cur);b.onclick=()=>{cur=g;draw();[...$('n').children][목록.indexOf(g)].focus({preventScroll:true})}});
+  const u=$('u');u.replaceChildren();u.className=cur.사이트.length>5?'many':'';u.setAttribute('aria-label',cur.분류);
+  cur.사이트.forEach(x=>{const a=link(el('li',u),url(x));a.className='b';const i=el('img',a);i.alt='';i.onerror=()=>{i.onerror=null;i.src='icons/star.svg'};i.src='icons/'+(x.아이콘||'star.svg');if(x.크기)i.style.scale=x.크기;a.append(x.이름)});
+  const o=$('ho');o.replaceChildren();if(따로){const a=link(o,url(따로));a.setAttribute('aria-label',따로.이름);const i=el('img',a);i.alt='';i.src='icons/'+따로.아이콘;el('span',a,따로.이름)}else o.hidden=true;
+  $('lo').textContent=st.user?'로그아웃':'로그인'};
+ $('lo').onclick=async()=>{if(!잠금.가능())return say(잠금.설명(st.error||'')||'잠시 뒤에 다시 눌러 주세요.');try{st.user?await 잠금.로그아웃():await 잠금.로그인()}catch(e){say(잠금.설명(e))}};
+ draw();
+ 잠금.시작(s=>{const was=st.user;st=s;draw();if(s.error&&s.error!=='config')say(잠금.설명(s.error));else if(s.user&&!was)$('ts').hidden=true});
+}
+}</script></body></html>
